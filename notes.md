@@ -4,6 +4,7 @@ title: Notes
 permalink: /notes/
 lede: Short working notes behind the projects.
 redirect_from:
+  - /reading-ledger/
   - /notes/good-fits/
   - /notes/spectra-constraints/
   - /notes/averaging/
@@ -11,92 +12,61 @@ redirect_from:
   - /notes/measurement-not-control/
 ---
 
-## Fitting
+<div class="postits">
 
-A fit finds a parameter vector $\theta$ with a small residual:
+<div class="postit" markdown="1">
+A small residual says the model is consistent with the data. Another parameter set may fit just as well.
+</div>
 
+<div class="postit" markdown="1">
+Before reporting a fitted parameter, look at the singular values of the Jacobian $J=\partial y_{\mathrm{model}}/\partial\theta$. Small ones mark directions the data cannot pin down.
+</div>
+
+<div class="postit" markdown="1">
+Parameter covariance goes as
 $$
-\|y_{\mathrm{measured}} - y_{\mathrm{model}}(\theta)\|^2
+\mathrm{Cov}(\hat\theta)\approx\sigma^2\,(J^TJ)^{-1}
 $$
+so uncertainty along a direction grows as $1/\sigma_i$.
+</div>
 
-Another vector $\theta'$ can give the same model output:
+<div class="postit" markdown="1">
+A spectrum averages over depth, angle, disorder and instrument bandwidth. Many structures give the same one.
+</div>
 
+<div class="postit" markdown="1">
 $$
-y_{\mathrm{model}}(\theta)
-\approx
-y_{\mathrm{model}}(\theta')
+\langle\alpha\rangle=\frac1V\int_V\alpha(\mathbf r)\,dV
 $$
+Say what was averaged and which variable got lost.
+</div>
 
-When several parameter sets give indistinguishable signals, the parameters are non-identifiable under that measurement. Checks before reporting a fitted parameter:
-
-```text
-multi-start convergence
-parameter covariance
-singular values
-sensitivity rank
-posterior spread
-independent validation
-measurement diversity
-```
-
-If another parameter set fits equally well, the parameter is model-dependent.
-
-## Spectra
-
-A matching spectrum shows consistency under the model's assumptions.
-
+<div class="postit" markdown="1">
+Regularization trades variance for bias:
 $$
-\text{structure} \rightarrow \text{spectrum}
+\hat x_\lambda=\arg\min_x\ \|Ax-y\|^2+\lambda\|x\|^2
 $$
+Report $\lambda$ and how it was chosen.
+</div>
 
-Many structures can lead to the same spectrum, because a spectrum averages over depth, time, angle, grain structure, disorder, dopant environment, instrument bandwidth and preprocessing choices. Before claiming a structure:
+<div class="postit" markdown="1">
+$\kappa(A)=\sigma_1/\sigma_n$ bounds how much noise in $y$ shows up in $\hat x$. Mean field strength says little; the correlation between columns of $A$ says more.
+</div>
 
-```text
-list alternative mechanisms
-state which measurements distinguish them
-separate "consistent with" from "identified as"
-state what remains open
-```
+<div class="postit" markdown="1">
+A simulation is evidence inside its assumptions. Perturb the assumptions and see what survives.
+</div>
 
-## Averages
+<div class="postit" markdown="1">
+Sample at more than twice the highest frequency in the signal. Anything above that folds onto a lower one.
+</div>
 
-For a spatially varying quantity:
+<div class="postit" markdown="1">
+White noise in $y$ is not white in $\hat x$ after the inversion. Check the residual's spectrum.
+</div>
 
-$$
-\langle \alpha \rangle
-=
-\frac{1}{V}
-\int_V
-\alpha(\mathbf{r})\,dV
-$$
+<div class="postit" markdown="1">
+For process control a signal needs to be repeatable, stable, and tied to a decision. In the RCWA fit, trench depth held up under bounds and secondary geometry did not, so depth is the one to monitor.
+</div>
 
-Many different $\alpha(\mathbf{r})$ give the same average. In the AlN films, UV–Vis transmission measured a depth-averaged response. In alloy sampling, an optical gap reflects many configurations and local environments. In the g-C₃N₄ work, computed spectra come from idealized configurations while real samples average over disorder, stacking, defects and dopant environments.
-
-When reporting an average, state what was averaged, which hidden variable was lost, and which measurement would resolve it.
-
-## Simulation
-
-A simulation result is evidence inside its assumptions:
-
-$$
-\text{simulation improvement}
-\Rightarrow
-\text{bounded model evidence}
-$$
-
-Simulations usually fix geometry, materials, alignment, boundary conditions, excitation, noise model, scatterers, environment, fabrication accuracy and calibration. The evidence ladder:
-
-**Model result.** Works under the simulation assumptions.  
-**Robustness result.** Holds when assumptions are perturbed.  
-**Measurement result.** Works in a controlled physical setup.  
-**Deployment result.** Works under field-representative conditions.
-
-The port metasurface sits at the first level: CST shows that the boundary changes the sensing matrix, that the unit cell has an interpretable resonance, and that reconstruction survives synthetic noise. Next are the fabricated panel, measured S-parameters, repeatability, setup uncertainty and a simulation-to-measurement comparison.
-
-## Process control
-
-A signal that changes with a parameter is sensitive. Using it for process control takes repeatability, stability, calibration, known nuisance variables, bounded interpretation and failure detection.
-
-A sensitive measurement can still fall short when multiple parameters produce the same signal, tool drift matches the process signal, repeatability is weak, the calibration envelope is narrow, the monitored parameter is a secondary one, or the metric cannot trigger a clear decision.
-
-In the RCWA work, trench depth made a better monitoring parameter than secondary geometry because it held up under bounds. For the port metasurface, simulated field redistribution becomes a control metric once fabrication variation and measured $S_{21}$ repeatability are known.
+</div>

@@ -89,11 +89,6 @@ Open: the actual synthesized configuration distribution and the microscopic stru
 
 Published in **ACS Applied Optical Materials**, 2024.
 
-**Reading ledger:**  
-[Configuration sampling](/reading-ledger/#config-sampling)  
-[DFT — PBE](/reading-ledger/#dft-pbe)  
-[DFT — hybrid functionals](/reading-ledger/#dft-hse06)
-
 **Reference:**  
 Ji, S.; Ahn, H.-Y.; Dreger, M.; **Sharma, A.**; Je, M.; Cho, S.-H.; Choi, H. *Mixing Anions in Metal Chalcogenides for Effective Band Gap Engineering*. *ACS Applied Optical Materials* **2024**, 2, 1559–1565.
 

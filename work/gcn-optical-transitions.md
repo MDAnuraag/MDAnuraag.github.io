@@ -105,10 +105,4 @@ Open: the dopant site, the microscopic structure, and the peak-to-structure assi
 
 Ongoing project. No manuscript yet.
 
-**Reading ledger:**  
-[DFT — PBE](/reading-ledger/#dft-pbe)  
-[DFT — hybrid functionals](/reading-ledger/#dft-hse06)  
-[Optical response from DFT](/reading-ledger/#optics-from-dft)  
-[Configuration sampling](/reading-ledger/#config-sampling)
-
 [Back to work](/work/)
