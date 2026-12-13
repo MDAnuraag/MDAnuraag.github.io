@@ -72,9 +72,4 @@ Open: a unique full-profile reconstruction from this measurement alone. Extra wa
 
 Completed Summer 2025.
 
-**Reading ledger:**  
-[RCWA](/reading-ledger/#rcwa)  
-[Identifiability](/reading-ledger/#identifiability)  
-[Dispersion models](/reading-ledger/#dispersion)
-
 [Back to work](/work/)

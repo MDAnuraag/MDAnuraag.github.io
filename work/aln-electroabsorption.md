@@ -114,11 +114,6 @@ Open: the defect species, a uniform bulk electroabsorption coefficient, and the 
 
 Submitted manuscript. First author.
 
-**Reading ledger:**  
-[UV–Vis spectroscopy](/reading-ledger/#uv-vis)  
-[XRD](/reading-ledger/#xrd)  
-[AFM](/reading-ledger/#afm)
-
 **Reference:**  
 Sharma, A.; Chen, W.; Kandwal, A.; Kit, C. C.; Kim, J. *Electric Field-Induced Optical Effects in AlN Thin Films for Transparent Electronic Interfaces* (submitted).
 

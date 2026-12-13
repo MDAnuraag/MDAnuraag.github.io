@@ -201,10 +201,4 @@ no phase lookup table, no fabricated panel, no measured S21
 
 Undergraduate thesis, submitted summer 2026.
 
-**Reading ledger:**  
-[EM simulation](/reading-ledger/#em-sim)  
-[Regularized inverse problems](/reading-ledger/#inverse-problems)  
-[Sensing matrices](/reading-ledger/#sensing-matrices)  
-[Metasurfaces and RF structures](/reading-ledger/#metasurfaces)
-
 [Back to work](/work/)
